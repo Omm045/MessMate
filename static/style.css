@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6f8; color: #222; line-height: 1.5; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 20px; background: #14532d; color: white; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+nav a { color: white; }
+nav button { margin: 0; background: white; color: #14532d; }
+main { max-width: 760px; margin: auto; padding: 16px; }
+.card { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.small { max-width: 360px; margin: 40px auto; }
+label { display: block; margin-top: 10px; }
+input:not([type=checkbox]), select, textarea { width: 100%; padding: 9px; font: inherit; border: 1px solid #bbb; border-radius: 5px; }
+button { margin-top: 12px; padding: 9px 16px; font: inherit; border: 0; border-radius: 5px; background: #14532d; color: white; cursor: pointer; }
+.danger { background: #b91c1c; }
+.message { padding: 10px 14px; border-radius: 6px; }
+.success { background: #dcfce7; }
+.error { background: #fee2e2; }
+.alert { background: #fef3c7; border-color: #f59e0b; }
+.badge { background: #e0e7ff; border-radius: 12px; padding: 2px 10px; white-space: nowrap; }
+.muted { color: #666; }

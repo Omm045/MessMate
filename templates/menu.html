@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Menu</h1>
+<form method="get" class="card">
+  <label for="date">Date</label>
+  <input id="date" type="date" name="date" value="{{ day }}" required>
+  <button>View</button>
+</form>
+{% for meal in meals %}
+<section class="card">
+  <h2>{{ meal|title }}, {{ day }}</h2>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="date" value="{{ day }}">
+    <input type="hidden" name="meal" value="{{ meal }}">
+    <input type="hidden" name="menu_id" value="{{ menu[meal]['id'] if meal in menu else '' }}">
+    <label for="{{ meal }}">Food items</label>
+    <input id="{{ meal }}" name="items" maxlength="200" value="{{ menu[meal]['items'] if meal in menu else '' }}">
+    <button name="action" value="save">Save</button>
+    {% if meal in menu %}<button class="danger" name="action" value="delete" onclick="return confirm('Delete this menu?')">Delete</button>{% endif %}
+  </form>
+</section>
+{% endfor %}
+{% endblock %}
